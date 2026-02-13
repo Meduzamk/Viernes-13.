@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viernes 13 💞</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07070b;
+      --card: rgba(255,255,255,0.06);
+      --stroke: rgba(255,255,255,0.12);
+      --txt: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.65);
+      --pink:#ff4fa3;
+      --pink2:#ff8bd6;
+      --shadow: 0 35px 90px rgba(0,0,0,0.55);
+      --r: 28px;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    body{
+      min-height:100vh;
+      font-family:"Outfit", sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(255,79,163,0.18), transparent 60%),
+        radial-gradient(900px 650px at 80% 35%, rgba(255,139,214,0.14), transparent 60%),
+        linear-gradient(180deg, #05050a, #0d0d18);
+      color: var(--txt);
+      overflow-x:hidden;
+      display:grid;
+      place-items:center;
+      padding: 24px 14px;
+    }
+
+    /* Brillitos suaves */
+    .noise{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:0.07;
+      background-image:url("https://upload.wikimedia.org/wikipedia/commons/7/7a/Noise_256.png");
+      background-size: 220px;
+      mix-blend-mode: overlay;
+      z-index:1;
+    }
+
+    /* Corazones */
+    .float{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:2;
+    }
+    .f{
+      position:absolute;
+      bottom:-40px;
+      opacity:0;
+      animation: up linear forwards;
+      filter: drop-shadow(0 12px 24px rgba(255,79,163,0.22));
+    }
+    @keyframes up{
+      0%{ transform: translateY(30px) scale(0.9); opacity:0; }
+      10%{ opacity:0.9; }
+      100%{ transform: translateY(-120vh) scale(1.25); opacity:0; }
+    }
+
+    /* Tarjeta */
+    .card{
+      width: min(980px, 94vw);
+      border-radius: var(--r);
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow:hidden;
+      position:relative;
+      z-index:5;
+    }
+
+    /* Layout: 2 columnas */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 540px;
+    }
+
+    /* Lado izquierdo */
+    .left{
+      padding: 28px;
+      display:flex;
+      flex-direction:column;
+      gap: 16px;
+    }
+
+    .tag{
+      width: fit-content;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,79,163,0.10);
+      border: 1px solid rgba(255,79,163,0.20);
+      font-weight: 600;
+      font-size: 13px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    h1{
+      font-size: clamp(34px, 4.2vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -0.6px;
+      margin-top: 2px;
+    }
+
+    .sub{
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+      max-width: 520px;
+    }
+
+    .line{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      margin: 6px 0;
+    }
+
+    .bento{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .box{
+      grid-column: span 6;
+      border-radius: 22px;
+      padding: 14px 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .box:hover{
+      transform: translateY(-3px);
+      background: rgba(255,79,163,0.08);
+    }
+    .box b{
+      display:block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .box span{
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    /* Botones */
+    .actions{
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      margin-top: 6px;
+    }
+    button{
+      border:none;
+      cursor:pointer;
+      padding: 13px 16px;
+      border-radius: 18px;
+      font-weight: 800;
+      font-family:"Outfit", sans-serif;
+      font-size: 14.5px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btnPink{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:white;
+      box-shadow: 0 25px 70px rgba(255,79,163,0.25);
+    }
+    .btnPink:hover{ transform: translateY(-2px) scale(1.02); }
+    .btnSoft{
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.9);
+    }
+    .btnSoft:hover{ transform: translateY(-2px); }
+
+    /* Lado derecho: imagen */
+    .right{
+      position:relative;
+      border-left: 1px solid rgba(255,255,255,0.10);
+      overflow:hidden;
+      min-height: 520px;
+    }
+
+    /* ✅ AQUÍ YA ESTÁ TU FOTO */
+    .photo{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.78)),
+        url("viernes.png");
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.03);
+      animation: slowZoom 9s ease-in-out infinite;
+    }
+    @keyframes slowZoom{
+      0%,100%{ transform: scale(1.03); }
+      50%{ transform: scale(1.10); }
+    }
+
+    .rightText{
+      position:absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      padding: 16px 16px;
+      border-radius: 22px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .rightText .big{
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .rightText .small{
+      color: rgba(255,255,255,0.72);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      padding: 16px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index:99;
+    }
+    .modal.show{ display:grid; }
+
+    .modalBox{
+      width:min(680px, 94vw);
+      border-radius: 28px;
+      background: rgba(18,18,26,0.80);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      text-align:center;
+      transform: scale(0.95);
+      opacity:0;
+      animation: pop .25s ease forwards;
+    }
+    @keyframes pop{ to{ transform:scale(1); opacity:1; } }
+
+    .modalBox h2{
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .modalBox p{
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      font-size: 15px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+      .right{ border-left:none; border-top: 1px solid rgba(255,255,255,0.10); min-height: 360px; }
+      .box{ grid-column: span 12; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+  <div class="float" id="float"></div>
+
+  <main class="card">
+    <div class="grid">
+
+      <section class="left">
+        <div class="tag">💞 Viernes 13 — versión bonita</div>
+
+        <h1>
+          Hoy el 13<br>
+          no asusta…<br>
+          hoy enamora ✨
+        </h1>
+
+        <div class="sub">
+          Dicen que el viernes 13 es de mala suerte…  
+          pero yo hoy lo siento diferente.
+          <br><br>
+          Porque cuando pienso en ti, incluso los días raros se vuelven suaves.
+        </div>
+
+        <div class="line"></div>
+
+        <div class="bento">
+          <div class="box">
+            <b>🌙 Un día misterioso</b>
+            <span>pero con tu vibra, se vuelve bonito.</span>
+          </div>
+          <div class="box">
+            <b>🍀 Un poco de suerte</b>
+            <span>porque coincidir contigo es ganar.</span>
+          </div>
+          <div class="box">
+            <b>💗 Un pensamiento</b>
+            <span>que me encanta: tú existes.</span>
+          </div>
+          <div class="box">
+            <b>✨ Una energía</b>
+            <span>que quiero: que te vaya lindo hoy.</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btnPink" onclick="openModal()">💌 Mensaje para ti</button>
+          <button class="btnSoft" onclick="burst()">💞 Corazones</button>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="photo"></div>
+
+        <div class="rightText">
+          <div class="big">Hoy te pienso bonito 💗</div>
+          <div class="small">
+            Si el viernes 13 trae “cosas raras”…  
+            que lo raro sea lo lindo que me haces sentir.
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modalBox">
+      <h2>Viernes 13, pero tú eres mi suerte 💞</h2>
+      <p>
+        Hoy solo quería decirte algo simple:
+        <br><br>
+        <b>Que me encanta que existas.</b>
+        <br><br>
+        Que tu presencia hace que el día se sienta menos pesado,
+        y que aunque el mundo diga “viernes 13”…  
+        yo lo siento como un día especial.
+        <br><br>
+        Gracias por ser parte de mis pensamientos bonitos. ✨
+      </p>
+
+      <div class="actions" style="justify-content:center; margin-top:16px;">
+        <button class="btnPink" onclick="closeModal()">💗 Aww</button>
+        <button class="btnSoft" onclick="closeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const float = document.getElementById("float");
+    const modal = document.getElementById("modal");
+
+    function addFloat(emoji){
+      const e = document.createElement("div");
+      e.className = "f";
+      e.textContent = emoji;
+
+      e.style.left = (Math.random() * 100) + "vw";
+      e.style.fontSize = (Math.random() * 18 + 14) + "px";
+
+      const dur = Math.random() * 3 + 4;
+      e.style.animationDuration = dur + "s";
+
+      float.appendChild(e);
+      setTimeout(() => e.remove(), dur * 1000);
+    }
+
+    // Flotando suave siempre
+    setInterval(() => {
+      const r = Math.random();
+      const emoji = r < 0.3 ? "💗" : r < 0.6 ? "💞" : r < 0.85 ? "✨" : "💕";
+      addFloat(emoji);
+    }, 450);
+
+    function burst(){
+      for(let i=0;i<40;i++){
+        setTimeout(() => {
+          const r = Math.random();
+          const emoji = r < 0.35 ? "💖" : r < 0.7 ? "💞" : "✨";
+          addFloat(emoji);
+        }, i * 30);
+      }
+    }
+
+    function openModal(){
+      modal.classList.add("show");
+      burst();
+    }
+    function closeModal(){
+      modal.classList.remove("show");
+    }
+
+    modal.addEventListener("click", (e)=>{
+      if(e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
